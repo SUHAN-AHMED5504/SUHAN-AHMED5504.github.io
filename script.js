@@ -1,12 +1,27 @@
-// Update copyright year automatically
+// Automatically update copyright year
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const footer = document.querySelector("footer");
+    const yearElement = document.getElementById("year");
 
-    if (footer) {
-        footer.innerHTML =
-            `<p>© ${new Date().getFullYear()} Suhan Ahmed | Data Analyst Portfolio</p>`;
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
     }
+
+    // Smooth navigation
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+
+        link.addEventListener('click', function () {
+
+            document.querySelectorAll('.nav-links a').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            this.classList.add('active');
+
+        });
+
+    });
 
 });
